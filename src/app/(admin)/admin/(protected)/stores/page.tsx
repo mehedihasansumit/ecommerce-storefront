@@ -226,7 +226,7 @@ function StoreAvatar({ store }: { store: IStore }) {
     >
       {store.logo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={store.logo} alt="" className="w-full h-full object-cover rounded-lg" />
+        <img src={store.logo} alt="" className="w-full h-full object-contain rounded-lg bg-white" />
       ) : (
         initials
       )}

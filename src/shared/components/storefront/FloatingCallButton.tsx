@@ -5,27 +5,29 @@ import { useEffect, useState } from "react";
 import { Phone, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTenant } from "@/shared/hooks/useTenant";
+import { getStorePhones } from "@/features/stores/contact";
 
 export function FloatingCallButton() {
   const tenant = useTenant();
   const t = useTranslations("header");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  // The footer lists the same numbers; step aside while it's on screen so the
-  // button never covers footer content (it sat over the contact column on desktop).
-  const [footerInView, setFooterInView] = useState(false);
+  // Step aside only while the footer's own phone numbers are on screen, so the
+  // button never covers them and the shopper always sees at least one number.
+  // Watching the whole footer hid it on short pages whose footer showed no phone.
+  const [footerPhonesInView, setFooterPhonesInView] = useState(false);
   useEffect(() => {
-    const footer = document.querySelector("footer");
-    if (!footer || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting));
-    io.observe(footer);
-    return () => io.disconnect();
+    const footerPhones = document.querySelector("footer [data-footer-phones]");
+    if (!footerPhones || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setFooterPhonesInView(entry.isIntersecting));
+    io.observe(footerPhones);
+    return () => {
+      io.disconnect();
+      setFooterPhonesInView(false);
+    };
   }, [pathname]);
 
-  const phones: string[] = [
-    ...(tenant?.contact?.phones?.filter(Boolean) ?? []),
-    ...(tenant?.contact?.phone ? [tenant.contact.phone] : []),
-  ].filter((v, i, a) => a.indexOf(v) === i); // dedupe
+  const phones = getStorePhones(tenant?.contact);
 
   if (phones.length === 0) return null;
 
@@ -39,7 +41,7 @@ export function FloatingCallButton() {
   if (isProductDetail || isFunnel) return null;
 
   const single = phones.length === 1;
-  const hidden = footerInView && !open;
+  const hidden = footerPhonesInView && !open;
 
   const buttonClass = `focus-ring fixed right-4 z-40 flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full shadow-lg hover:shadow-xl active:scale-95 transition-[box-shadow,transform,opacity] duration-200 ease-(--ease-out-expo) select-none md:bottom-6 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] ${
     hidden ? "opacity-0 translate-y-3 pointer-events-none" : ""

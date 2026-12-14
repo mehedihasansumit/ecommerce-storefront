@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { useTranslations } from "next-intl";
 import { Bell, Package, Megaphone, User, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import type { INotification, NotificationType } from "../types";
+import { Skeleton, SkeletonRegion, SkeletonText } from "@/shared/components/ui";
 
 const TYPE_META: Record<NotificationType, { icon: React.ReactNode; label: string }> = {
   order_update: { icon: <Package size={15} />, label: "Order" },
@@ -127,22 +129,7 @@ export function NotificationList() {
 
       {/* Content */}
       {loading ? (
-        <div className="space-y-3">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div
-              key={i}
-              className="flex gap-3 p-4 rounded-xl border border-border-subtle bg-bg shimmer"
-              style={{ animationDelay: `${i * 80}ms` }}
-            >
-              <div className="w-9 h-9 rounded-full bg-surface shrink-0" />
-              <div className="flex-1 space-y-2 py-0.5">
-                <div className="h-3.5 bg-surface rounded w-2/3" />
-                <div className="h-3 bg-surface rounded w-full" />
-                <div className="h-2.5 bg-surface rounded w-1/4" />
-              </div>
-            </div>
-          ))}
-        </div>
+        <NotificationListSkeleton />
       ) : visible.length === 0 ? (
         <div className="flex flex-col items-center gap-4 py-20 text-center">
           <div className="w-16 h-16 rounded-2xl bg-surface flex items-center justify-center">
@@ -278,5 +265,28 @@ export function NotificationList() {
         </div>
       )}
     </div>
+  );
+}
+
+/** Mirrors the loaded list: one bordered panel, rows of icon + title + message + time. */
+function NotificationListSkeleton() {
+  const tc = useTranslations("common");
+  return (
+    <SkeletonRegion
+      label={tc("loading")}
+      className="border border-border-subtle overflow-hidden shadow-[var(--shadow-xs)]"
+      style={{ borderRadius: "calc(var(--border-radius) * 1.5)" }}
+    >
+      {Array.from({ length: 5 }).map((_, i) => (
+        <div key={i} aria-hidden className="flex gap-3.5 px-4 py-4 border-b border-border-subtle last:border-0">
+          <Skeleton radius="full" className="size-9 shrink-0 mt-0.5" />
+          <div className="flex-1 min-w-0">
+            <SkeletonText className="text-sm leading-snug" width="w-1/2" />
+            <SkeletonText className="text-sm leading-relaxed mt-0.5" width="w-full" />
+            <SkeletonText className="text-[11px] mt-2" width="w-16" />
+          </div>
+        </div>
+      ))}
+    </SkeletonRegion>
   );
 }

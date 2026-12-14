@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { useTenant } from "@/shared/hooks/useTenant";
+import { writeCartLinesCookie } from "@/shared/lib/cart-cookie";
 import {
   allocateBulkLineTotals,
   getBulkUnitPrice,
@@ -146,6 +147,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!hydrated || !tenant?._id) return;
     const cart: LocalCart = { storeId: tenant._id, items };
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    writeCartLinesCookie(items.length);
   }, [items, hydrated, tenant?._id]);
 
   const addItem = useCallback((newItem: LocalCartItem) => {

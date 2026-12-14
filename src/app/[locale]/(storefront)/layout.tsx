@@ -2,6 +2,7 @@ import { Header } from "@/shared/components/storefront/Header";
 import { Footer } from "@/shared/components/storefront/Footer";
 import { MobileBottomNav } from "@/shared/components/storefront/MobileBottomNav";
 import { FloatingCallButton } from "@/shared/components/storefront/FloatingCallButton";
+import { NavigationProgress } from "@/shared/components/storefront/NavigationProgress";
 import { CartProvider } from "@/shared/context/CartContext";
 import { ThemeProvider } from "@/shared/context/ThemeContext";
 import {
@@ -52,6 +53,7 @@ export default async function StorefrontLayout({
     <ThemeProvider>
       <CategoryNamesProvider names={categoryNames}>
         <CartProvider>
+          <NavigationProgress />
           <AnnouncementBanner />
           <Header />
           <main className="flex-1 storefront-grid-bg">{children}</main>

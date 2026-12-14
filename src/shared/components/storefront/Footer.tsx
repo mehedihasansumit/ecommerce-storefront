@@ -6,6 +6,7 @@ import { useTenant } from "@/shared/hooks/useTenant";
 import { useLocale, useTranslations } from "next-intl";
 import { Banknote, MapPin, Mail, Phone, RotateCcw, Truck } from "lucide-react";
 import { getStoreTrustFacts, type StoreTrustFact } from "@/features/stores/trust";
+import { getStorePhones } from "@/features/stores/contact";
 import { formatPrice } from "@/shared/components/ui";
 import { DELIVERY_CURRENCY } from "@/shared/lib/delivery";
 import { formatNumber } from "@/shared/lib/i18n";
@@ -27,6 +28,7 @@ function ColumnsFooter() {
   const t = useTranslations("footer");
   const tr = useTranslations("trust");
   const locale = useLocale();
+  const phones = getStorePhones(tenant?.contact);
 
   const quickLinks = [
     { href: "/products", label: t("allProducts") },
@@ -158,17 +160,17 @@ function ColumnsFooter() {
                   </a>
                 </li>
               )}
-              {tenant?.contact?.phone && (
-                <li className="flex items-center gap-2.5">
+              {phones.map((ph, i) => (
+                <li key={ph} className="flex items-center gap-2.5" {...(i === 0 ? { "data-footer-phones": "" } : {})}>
                   <Phone size={15} aria-hidden className="shrink-0 text-current/75" />
                   <a
-                    href={`tel:${tenant.contact.phone}`}
+                    href={`tel:${ph}`}
                     className="inline-flex min-h-10 items-center text-current/75 hover:text-current transition-colors duration-200"
                   >
-                    {tenant.contact.phone}
+                    {ph}
                   </a>
                 </li>
-              )}
+              ))}
             </ul>
           </div>
         </div>

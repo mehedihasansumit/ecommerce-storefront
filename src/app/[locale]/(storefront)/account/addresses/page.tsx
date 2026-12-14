@@ -8,10 +8,20 @@ import { AddressForm } from "@/features/auth/components/AddressForm";
 import { AddressCard } from "@/features/auth/components/AddressCard";
 import type { IAddress } from "@/features/auth/types";
 import { useTenant } from "@/shared/hooks/useTenant";
-import { Button, Card, CardHeader, EmptyState, ConfirmDialog } from "@/shared/components/ui";
+import {
+  Button,
+  Card,
+  CardHeader,
+  EmptyState,
+  ConfirmDialog,
+  Skeleton,
+  SkeletonRegion,
+  SkeletonText,
+} from "@/shared/components/ui";
 
 export default function AddressesPage() {
   const t = useTranslations("addresses");
+  const tc = useTranslations("common");
   const router = useRouter();
   const tenant = useTenant();
 
@@ -89,20 +99,7 @@ export default function AddressesPage() {
     if (res.ok) setAddresses(result.addresses);
   }
 
-  if (loading) {
-    return (
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="animate-pulse space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-surface rounded-lg" />
-            <div className="h-7 bg-surface rounded w-40" />
-          </div>
-          <div className="h-28 bg-surface rounded-lg" />
-          <div className="h-28 bg-surface rounded-lg" />
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <AddressesSkeleton label={tc("loading")} />;
 
   const canAddMore = !showAddForm && !editingAddress && addresses.length < 10;
 
@@ -211,5 +208,41 @@ export default function AddressesPage() {
         tone="danger"
       />
     </div>
+  );
+}
+
+/** Mirrors the loaded page: back button + title, "Add new" button, two AddressCards. */
+function AddressesSkeleton({ label }: { label: string }) {
+  return (
+    <SkeletonRegion label={label} className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-4">
+      <div aria-hidden className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Skeleton radius="lg" className="size-9 shrink-0" />
+          <SkeletonText className="text-xl" width="w-32" />
+        </div>
+        <Skeleton radius="lg" className="h-8 w-28" />
+      </div>
+      <div aria-hidden className="space-y-3">
+        {Array.from({ length: 2 }).map((_, i) => (
+          <div
+            key={i}
+            className="p-4 rounded-lg border border-border-subtle"
+            style={{ backgroundColor: "var(--color-card-bg)" }}
+          >
+            <div className="flex items-center justify-between gap-2 min-h-10">
+              <div className="flex items-center gap-2">
+                <Skeleton radius="full" className="size-[15px] shrink-0" />
+                <SkeletonText className="text-sm" width="w-20" />
+              </div>
+            </div>
+            <div className="mt-2 ml-6 space-y-0.5">
+              <SkeletonText className="text-sm" width="w-48 max-w-full" />
+              <SkeletonText className="text-sm" width="w-64 max-w-full" />
+              <SkeletonText className="text-sm" width="w-24" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </SkeletonRegion>
   );
 }

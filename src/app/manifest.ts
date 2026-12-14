@@ -11,7 +11,9 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const themeColor = theme?.primaryColor ?? "#3B82F6";
   const bgColor = theme?.backgroundColor ?? "#FFFFFF";
 
-  const largeIcon = tenant?.logo || tenant?.favicon || "/icons/icon-512.png";
+  // Favicon first: it is always square, while a header logo may be a wide
+  // icon + name lockup that would be squashed as an app icon.
+  const largeIcon = tenant?.favicon || tenant?.logo || "/icons/icon-512.png";
   const smallIcon = tenant?.favicon || tenant?.logo || "/icons/icon-192.png";
 
   return {

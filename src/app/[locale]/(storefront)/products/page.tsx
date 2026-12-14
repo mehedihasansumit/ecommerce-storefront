@@ -263,13 +263,19 @@ export default async function ProductsPage({
         <div className="flex-1 min-w-0">
           {/* Results bar */}
           <div className="flex flex-wrap items-center justify-between mb-4 gap-2 sm:gap-4">
-            <p className="text-xs text-text-tertiary shrink-0">
-              {t("showing")}{" "}
-              <span className="font-medium text-[var(--color-text)]">
-                {format.number((page - 1) * ITEMS_PER_PAGE + 1)}–{format.number(Math.min(page * ITEMS_PER_PAGE, result.total))}
-              </span>{" "}
-              {t("of")}{" "}
-              <span className="font-medium text-[var(--color-text)]">{format.number(result.total)}</span>
+            {/* No results: "Showing 1–0 of 0" makes no sense; keep the line's height
+                so the row matches the loading skeleton. */}
+            <p className="text-xs text-text-tertiary shrink-0 min-h-4">
+              {result.total > 0 && (
+                <>
+                  {t("showing")}{" "}
+                  <span className="font-medium text-[var(--color-text)]">
+                    {format.number((page - 1) * ITEMS_PER_PAGE + 1)}–{format.number(Math.min(page * ITEMS_PER_PAGE, result.total))}
+                  </span>{" "}
+                  {t("of")}{" "}
+                  <span className="font-medium text-[var(--color-text)]">{format.number(result.total)}</span>
+                </>
+              )}
             </p>
             <div className={categories.length > 0 ? "hidden lg:block" : undefined}>
               <SortDropdown currentSort={sort} currentOrder={order} />

@@ -7,6 +7,7 @@ import { MapPin, Mail, Phone } from "lucide-react";
 import { useTenant } from "@/shared/hooks/useTenant";
 import { formatNumber, t as localized } from "@/shared/lib/i18n";
 import { getStoreTrustFacts } from "@/features/stores/trust";
+import { getStorePhones } from "@/features/stores/contact";
 import { StoreTrustInfo } from "./StoreTrustInfo";
 import { SocialLinks } from "./SocialLinks";
 
@@ -22,6 +23,7 @@ export function WordmarkFooter() {
   const tenant = useTenant();
   const t = useTranslations("footer");
   const locale = useLocale();
+  const phones = getStorePhones(tenant?.contact);
 
   const quickLinks = [
     { href: "/products", label: t("allProducts") },
@@ -100,12 +102,12 @@ export function WordmarkFooter() {
                   <a href={`mailto:${tenant.contact.email}`} className={`focus-ring ${link}`}>{tenant.contact.email}</a>
                 </li>
               )}
-              {tenant?.contact?.phone && (
-                <li className="flex items-center gap-2.5">
+              {phones.map((ph, i) => (
+                <li key={ph} className="flex items-center gap-2.5" {...(i === 0 ? { "data-footer-phones": "" } : {})}>
                   <Phone size={16} aria-hidden className="shrink-0" />
-                  <a href={`tel:${tenant.contact.phone}`} className={`focus-ring ${link}`}>{tenant.contact.phone}</a>
+                  <a href={`tel:${ph}`} className={`focus-ring ${link}`}>{ph}</a>
                 </li>
-              )}
+              ))}
             </ul>
           </div>
         </div>

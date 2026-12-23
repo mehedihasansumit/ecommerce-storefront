@@ -7,14 +7,24 @@ import { NewsletterForm } from "./NewsletterForm";
  * - panel: an inset rounded panel inside the page container (base)
  * - band:  one flat field of the newsletter colour, edge to edge (taste-skill, impeccable)
  */
-export async function HomeNewsletter({ storeId, newsletterStyle }: { storeId: string; newsletterStyle: NewsletterStyle }) {
+export async function HomeNewsletter({
+  storeId,
+  newsletterStyle,
+  hasContentAbove = true,
+}: {
+  storeId: string;
+  newsletterStyle: NewsletterStyle;
+  /** False when no category/product section renders above (a store with no catalogue yet):
+   *  the big section gap would otherwise sit as an empty block under the trust chips. */
+  hasContentAbove?: boolean;
+}) {
   const tr = await getTranslations("home");
 
   if (newsletterStyle === "band") {
     return (
       <section
         aria-labelledby="newsletter-title"
-        className="mt-10 md:mt-20"
+        className={hasContentAbove ? "mt-10 md:mt-20" : "mt-4 md:mt-6"}
         style={{
           backgroundColor: "var(--color-newsletter-bg)",
           color: "var(--color-newsletter-text)",
@@ -43,7 +53,7 @@ export async function HomeNewsletter({ storeId, newsletterStyle }: { storeId: st
   }
 
   return (
-    <section className="py-16 md:py-24">
+    <section className={hasContentAbove ? "py-16 md:py-24" : "pt-4 pb-16 md:pt-6 md:pb-24"}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           className="relative overflow-hidden"

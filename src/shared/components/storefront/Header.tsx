@@ -146,7 +146,7 @@ export function Header() {
                     height={50}
                     // priority
                     // sizes="160px"
-                    className="block dark:hidden h-14 md:h-16 w-auto max-w-full object-contain object-left transition-transform duration-200 group-hover:scale-105"
+                    className="block dark:hidden h-10 md:h-11 w-auto max-w-full object-contain object-left transition-transform duration-200 group-hover:scale-105"
                   />
                   <StoreImage
                     src={tenant.logoDark}
@@ -155,7 +155,7 @@ export function Header() {
                     height={50}
                     // priority
                     // sizes="160px"
-                    className="hidden dark:block h-14 md:h-16 w-auto max-w-full object-contain object-left transition-transform duration-200 group-hover:scale-105"
+                    className="hidden dark:block h-10 md:h-11 w-auto max-w-full object-contain object-left transition-transform duration-200 group-hover:scale-105"
                   />
                 </>
               ) : (
@@ -166,7 +166,7 @@ export function Header() {
                   height={50}
                   // priority
                   // sizes="160px"
-                  className="h-14 md:h-16 w-auto max-w-full object-contain object-left transition-transform duration-200 group-hover:scale-105"
+                  className="h-10 md:h-11 w-auto max-w-full object-contain object-left transition-transform duration-200 group-hover:scale-105"
                 />
               )
             ) : (

@@ -130,6 +130,7 @@ export default async function HomePage() {
           storeId={tenant._id}
           newArrivalsMotion={motion.newArrivals}
           newsletterStyle={styles.newsletterStyle}
+          hasCategories={showcase.length > 0}
         />
       </Suspense>
     </div>
@@ -141,10 +142,12 @@ async function HomeProducts({
   storeId,
   newArrivalsMotion,
   newsletterStyle,
+  hasCategories,
 }: {
   storeId: string;
   newArrivalsMotion: Parameters<typeof newArrivalsMarquee>[1];
   newsletterStyle: NewsletterStyle;
+  hasCategories: boolean;
 }) {
   const tr = await getTranslations("home");
   const [featuredProducts, newArrivals] = await Promise.all([
@@ -212,7 +215,11 @@ async function HomeProducts({
       )}
 
       {/* Newsletter / CTA in the newsletterStyle Style Switch */}
-      <HomeNewsletter storeId={storeId} newsletterStyle={newsletterStyle} />
+      <HomeNewsletter
+        storeId={storeId}
+        newsletterStyle={newsletterStyle}
+        hasContentAbove={hasCategories || newArrivals.length > 0 || featuredOnly.length > 0}
+      />
     </>
   );
 }

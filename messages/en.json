@@ -44,7 +44,8 @@
     "paymentMethods": "We accept all major payment methods",
     "shoppingWithUs": "Shopping with us",
     "ordering": "Ordering",
-    "storeFallback": "Store"
+    "storeFallback": "Store",
+    "faq": "FAQ"
   },
   "heroBanner": {
     "shopNow": "Shop Now",
@@ -569,5 +570,34 @@
         }
       }
     }
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "metaDescription": "Answers about ordering from {store}: payment, delivery charges, delivery time, returns and how to reach us.",
+    "intro": "Quick answers about ordering from {store}.",
+    "stillNeedHelp": "Still have a question?",
+    "contactCta": "Contact us",
+    "whatSellQ": "What does {store} sell?",
+    "whatSellA": "{store} is an online shop in Bangladesh selling {categories}.",
+    "paymentQ": "How do I pay?",
+    "paymentA": "Cash on delivery. You pay in cash when the parcel arrives, and you can check the item before paying.",
+    "areaQ": "Do you deliver all over Bangladesh?",
+    "areaA": "Yes. We deliver inside Dhaka and to every district outside Dhaka.",
+    "deliveryChargeQ": "How much is the delivery charge?",
+    "deliveryChargeA": "{inside} inside Dhaka and {outside} outside Dhaka.",
+    "deliveryTimeQ": "How long does delivery take?",
+    "deliveryTimeA": "Usually {min, number} to {max, number} days from when you order.",
+    "returnsQ": "Can I return or exchange an item?",
+    "returnsA": "Yes. You can ask for an exchange within {days, number} days of delivery.",
+    "trackQ": "How do I track my order?",
+    "trackA": "Open the Track Order page and enter your order number or the phone number you ordered with.",
+    "whatsappQ": "Can I order on WhatsApp?",
+    "whatsappA": "Yes. Message us on WhatsApp at {phone} and we will take your order.",
+    "contactBothQ": "How can I contact you?",
+    "contactBothA": "Call us at {phone} or email {email}.",
+    "contactPhoneQ": "How can I contact you?",
+    "contactPhoneA": "Call us at {phone}.",
+    "contactEmailQ": "How can I contact you?",
+    "contactEmailA": "Email us at {email}."
   }
 }

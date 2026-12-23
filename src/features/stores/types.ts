@@ -123,6 +123,10 @@ export interface IStoreSeo {
   ogImage: string;
   /** Other spellings people search for (e.g. "Lor House", "লর হাউস"); sent to Google as alternateName. */
   alternateNames?: string[];
+  /** Google Search Console HTML-tag verification code (the meta tag's content value). */
+  googleVerification?: string;
+  /** Bing Webmaster Tools verification code (msvalidate.01). Bing feeds ChatGPT search. */
+  bingVerification?: string;
 }
 
 export interface IStorePayment {

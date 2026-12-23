@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { IStore } from "@/features/stores/types";
 import type { IProduct } from "@/features/products/types";
-import { buildOrganizationJsonLd, buildProductJsonLd, buildWebSiteJsonLd, buildSitemapEntries, createStoreMetadata, hasBanglaContent, primaryDomainRedirect } from "./seo";
+import { buildOrganizationJsonLd, buildProductJsonLd, buildWebSiteJsonLd, buildSitemapEntries, createStoreMetadata, hasBanglaContent, primaryDomainRedirect, storeVerificationTags, jsonLdHtml } from "./seo";
 
 /** What the page actually ships: JSON, with undefined keys dropped. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -264,5 +264,28 @@ describe("primaryDomainRedirect", () => {
   it("does nothing on the primary domain or for a host the store does not own", () => {
     expect(primaryDomainRedirect(store, "www.lourhaus.com", "/")).toBeNull();
     expect(primaryDomainRedirect(store, "evil.example", "/")).toBeNull();
+  });
+});
+
+describe("search console verification", () => {
+  it("builds Google and Bing verification tags when set", () => {
+    const store = makeStore({ seo: { title: {}, description: {}, keywords: [], ogImage: "", googleVerification: "g123", bingVerification: "B456" } });
+    expect(storeVerificationTags(store)).toEqual([
+      { name: "google-site-verification", content: "g123" },
+      { name: "msvalidate.01", content: "B456" },
+    ]);
+  });
+
+  it("builds none when unset or on admin", () => {
+    expect(storeVerificationTags(makeStore())).toEqual([]);
+    expect(storeVerificationTags(null)).toEqual([]);
+  });
+});
+
+describe("jsonLdHtml", () => {
+  it("cannot close the script tag", () => {
+    const html = jsonLdHtml({ name: "Punjabi</script><script>alert(1)</script>" });
+    expect(html).not.toContain("</script>");
+    expect(JSON.parse(html).name).toBe("Punjabi</script><script>alert(1)</script>");
   });
 });

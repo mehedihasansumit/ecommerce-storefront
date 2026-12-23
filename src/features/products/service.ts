@@ -3,6 +3,9 @@ import { CategoryRepository } from "@/features/categories/repository";
 import { generateBaseSku, generateVariantSku, dedupeVariantSkus } from "./sku";
 import { deleteUnreferencedBlobs } from "@/shared/lib/storage";
 import { invalidateStore } from "@/shared/lib/data-cache";
+import { indexNowKey, submitToIndexNow } from "@/shared/lib/indexnow";
+import { storeOffersBangla } from "@/shared/lib/seo";
+import { StoreService } from "@/features/stores/service";
 import type { IProduct } from "./types";
 import type { LocalizedString } from "@/shared/types/i18n";
 import type { PaginatedResponse, SearchParams } from "@/shared/types/common";
@@ -42,6 +45,26 @@ async function uniqueSlug(
     candidate = `${slug}-${suffix}`;
     suffix++;
   }
+}
+
+/**
+ * Tell Bing (IndexNow) which product pages changed, in both languages. Runs in the
+ * background so saving never waits on it; a removed slug is announced too, so the
+ * search engine drops it.
+ */
+function announceProductPages(storeId: string, slugs: string[]): void {
+  if (!indexNowKey() || slugs.length === 0) return;
+  void StoreService.getById(storeId)
+    .then((store) => {
+      const host = store?.isActive ? store.domains?.[0] : undefined;
+      if (!store || !host) return;
+      const paths = slugs.flatMap((slug) => [
+        `/products/${slug}`,
+        ...(storeOffersBangla(store) ? [`/bn/products/${slug}`] : []),
+      ]);
+      return submitToIndexNow(host, paths);
+    })
+    .catch(() => {});
 }
 
 export const ProductService = {
@@ -105,6 +128,7 @@ export const ProductService = {
       reviewCount: 0,
     });
     invalidateStore(storeId);
+    if (created.isActive) announceProductPages(storeId, [created.slug]);
     return created;
   },
 
@@ -125,7 +149,14 @@ export const ProductService = {
       );
     }
     const updated = await ProductRepository.update(id, data);
-    if (updated) invalidateStore(updated.storeId);
+    if (updated) {
+      invalidateStore(updated.storeId);
+      // Old slug too when it changed: that URL is gone now.
+      announceProductPages(updated.storeId, [
+        updated.slug,
+        ...(existing && existing.slug !== updated.slug ? [existing.slug] : []),
+      ]);
+    }
     if (existing && updated) {
       // Remove blobs dropped by this update (kept images are protected).
       await deleteUnreferencedBlobs(
@@ -139,7 +170,10 @@ export const ProductService = {
   async delete(id: string): Promise<boolean> {
     const existing = await ProductRepository.findById(id);
     const ok = await ProductRepository.delete(id);
-    if (ok && existing) invalidateStore(existing.storeId);
+    if (ok && existing) {
+      invalidateStore(existing.storeId);
+      announceProductPages(existing.storeId, [existing.slug]);
+    }
     if (ok && existing) {
       await deleteUnreferencedBlobs(productBlobValues(existing)).catch(() => {});
     }

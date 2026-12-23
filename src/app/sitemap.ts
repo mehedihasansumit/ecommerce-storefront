@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: SitemapPage[] = [
     { path: "/", lastModified: now, changeFrequency: "daily", priority: 1.0 },
     { path: "/products", lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { path: "/faq", lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     ...products.data.map((p) => ({
       path: `/products/${p.slug}`,
       lastModified: new Date(p.updatedAt),

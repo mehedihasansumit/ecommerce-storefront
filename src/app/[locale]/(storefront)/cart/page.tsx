@@ -7,7 +7,8 @@ import { CART_LINES_COOKIE, parseCartLines } from "@/shared/lib/cart-cookie";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [tenant, t] = await Promise.all([getTenant(), getTranslations("header")]);
-  return { title: `${t("cart")} | ${tenant?.name ?? "Store"}` };
+  // Each shopper's own cart: nothing for search engines or AI to index.
+  return { title: `${t("cart")} | ${tenant?.name ?? "Store"}`, robots: { index: false, follow: true } };
 }
 
 // Server shell: reads how many lines the shopper's cart has (the cart itself is in

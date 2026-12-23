@@ -84,6 +84,18 @@ export const storeThemeSchema = z.object({
   motion: storeMotionSchema.optional(),
 });
 
+/**
+ * A search-console verification code. Admins often paste the whole
+ * `<meta name=".." content="CODE" />` tag, so keep only the content value.
+ */
+const verificationCodeSchema = z
+  .string()
+  .trim()
+  .max(500)
+  .transform((v) => v.match(/content=["']([^"']+)["']/i)?.[1]?.trim() ?? v)
+  .pipe(z.string().regex(/^[A-Za-z0-9_\-]*$/, "Paste the verification code or its meta tag"))
+  .optional();
+
 export const createStoreSchema = z.object({
   name: z.string().min(1, "Store name is required"),
   domains: z.array(domainSchema).min(1, "At least one domain is required"),
@@ -95,6 +107,8 @@ export const createStoreSchema = z.object({
       keywords: z.array(z.string()).optional(),
       ogImage: z.string().optional(),
       alternateNames: z.array(z.string().trim().max(100)).max(20).optional(),
+      googleVerification: verificationCodeSchema,
+      bingVerification: verificationCodeSchema,
     })
     .optional(),
   payment: z
@@ -146,6 +160,8 @@ export const updateStoreSchema = z.object({
       keywords: z.array(z.string()).optional(),
       ogImage: z.string().optional(),
       alternateNames: z.array(z.string().trim().max(100)).max(20).optional(),
+      googleVerification: verificationCodeSchema,
+      bingVerification: verificationCodeSchema,
     })
     .optional(),
   payment: z

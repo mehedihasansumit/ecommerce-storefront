@@ -63,7 +63,7 @@ export function languageAlternates(
 export interface SitemapPage {
   path: string;
   lastModified: Date;
-  changeFrequency: "daily" | "weekly";
+  changeFrequency: "daily" | "weekly" | "monthly";
   priority: number;
   /** See PageMetaOptions.hasBanglaContent. Defaults to true. */
   hasBanglaContent?: boolean;
@@ -410,4 +410,30 @@ export function buildOrganizationJsonLd(store: IStore) {
       },
     }),
   };
+}
+
+/**
+ * Search Console / Bing Webmaster ownership tags for the store's domain. Rendered
+ * straight into <head> by the root layout, not via generateMetadata: Next streams
+ * metadata into <body> for browsers, and a cached browser copy is what a verifier
+ * may get from the page cache.
+ */
+export function storeVerificationTags(
+  store: Pick<IStore, "seo"> | null | undefined,
+): { name: string; content: string }[] {
+  const google = store?.seo?.googleVerification?.trim();
+  const bing = store?.seo?.bingVerification?.trim();
+  return [
+    ...(google ? [{ name: "google-site-verification", content: google }] : []),
+    ...(bing ? [{ name: "msvalidate.01", content: bing }] : []),
+  ];
+}
+
+/**
+ * JSON-LD for a <script> tag. Admin-entered text (store, category, product names)
+ * ends up in it, and JSON.stringify leaves "<" as is, so "</script>" would close the
+ * tag early and let the rest run as HTML. "\u003c" is the same character in JSON.
+ */
+export function jsonLdHtml(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }

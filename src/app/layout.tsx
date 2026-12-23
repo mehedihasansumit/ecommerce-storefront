@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { getTenant, isAdminSurface } from "@/shared/lib/tenant";
+import { storeVerificationTags } from "@/shared/lib/seo";
 import { TenantProvider, ThemeProvider } from "@/shared/context";
 import { DEFAULT_THEME } from "@/shared/lib/constants";
 import { fontStylesheetUrls } from "@/shared/lib/fonts";
@@ -167,6 +168,9 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {storeVerificationTags(themedTenant).map((tag) => (
+          <meta key={tag.name} name={tag.name} content={tag.content} />
+        ))}
         <style dangerouslySetInnerHTML={{ __html: darkCss }} />
         <script dangerouslySetInnerHTML={{ __html: antiFlashScript }} />
         {usesGoogleFonts && (

@@ -312,6 +312,8 @@ export default function StoreEditForm({
       description: toLocalized(store.seo?.description),
       keywords: store.seo?.keywords?.join(", ") || "",
       alternateNames: store.seo?.alternateNames?.join(", ") || "",
+      googleVerification: store.seo?.googleVerification || "",
+      bingVerification: store.seo?.bingVerification || "",
       ogImage: store.seo?.ogImage || "",
     },
     socialOrdering: {
@@ -633,6 +635,8 @@ export default function StoreEditForm({
           keywords,
           alternateNames,
           ogImage: formData.seo.ogImage,
+          googleVerification: formData.seo.googleVerification,
+          bingVerification: formData.seo.bingVerification,
         };
         payload.supportedLanguages = formData.supportedLanguages;
         payload.defaultLanguage = formData.defaultLanguage;
@@ -2211,6 +2215,36 @@ export default function StoreEditForm({
                   className={inputCls}
                   disabled={loading}
                   placeholder="Lor House, লর হাউস"
+                />
+              </Field>
+
+              <Field
+                label="Google Search Console code"
+                hint="From Search Console → add this domain → HTML tag. Paste the code or the whole meta tag."
+              >
+                <input
+                  type="text"
+                  name="googleVerification"
+                  value={formData.seo.googleVerification}
+                  onChange={(e) => handleInputChange(e, "seo")}
+                  className={inputCls}
+                  disabled={loading}
+                  placeholder='<meta name="google-site-verification" content="…" />'
+                />
+              </Field>
+
+              <Field
+                label="Bing Webmaster Tools code"
+                hint="From Bing Webmaster Tools → add site → HTML meta tag. Bing's index powers ChatGPT search. Paste the code or the whole meta tag."
+              >
+                <input
+                  type="text"
+                  name="bingVerification"
+                  value={formData.seo.bingVerification}
+                  onChange={(e) => handleInputChange(e, "seo")}
+                  className={inputCls}
+                  disabled={loading}
+                  placeholder='<meta name="msvalidate.01" content="…" />'
                 />
               </Field>
 

@@ -8,7 +8,7 @@ import { ProductGrid } from "@/features/products/components/ProductGrid";
 import { ProductRail } from "@/features/products/components/ProductRail";
 import { getStoreTrustFacts } from "@/features/stores/trust";
 import { StoreTrustInfo } from "@/shared/components/storefront/StoreTrustInfo";
-import { createStoreMetadata, buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/shared/lib/seo";
+import { createStoreMetadata, buildOrganizationJsonLd, buildWebSiteJsonLd, jsonLdHtml } from "@/shared/lib/seo";
 import type { Metadata } from "next";
 import { getTranslations, getLocale } from "next-intl/server";
 import { t } from "@/shared/lib/i18n";
@@ -66,11 +66,11 @@ export default async function HomePage() {
     <div className={flushHero ? undefined : "pt-4"}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(orgJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(webSiteJsonLd) }}
       />
       {/* Hero Banner */}
       <HeroBanner

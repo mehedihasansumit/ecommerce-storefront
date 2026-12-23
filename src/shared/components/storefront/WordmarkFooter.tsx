@@ -31,6 +31,7 @@ export function WordmarkFooter() {
     { href: "/account", label: t("myAccount") },
     { href: "/orders", label: t("myOrders") },
     { href: "/orders/track", label: t("trackOrder") },
+    { href: "/faq", label: t("faq") },
   ];
 
   const facts = tenant ? getStoreTrustFacts(tenant) : [];
